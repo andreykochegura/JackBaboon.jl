@@ -18,6 +18,8 @@ A production-oriented Julia executor:
 - Isolated job failures.
 - Metrics.
 
+---
+
 ![Jack&James.jpg](images/Jack&James.jpg)
 
 ## Fast Start
@@ -56,6 +58,8 @@ julia> stop!(handle);
 julia> fetch(handle)
 "Job stopped"
 ```
+
+---
 
 ![Jack&James2.jpg](images/Jack&James2.jpg)
 
@@ -135,6 +139,8 @@ Each accepted job follows a lifecycle represented by a state machine diagram.
 - Priorities.
 - Pause and resume.
 - Diagnostic warnings.
+
+---
 
 ![Jack&James3.jpg](images/Jack&James3.jpg)
 
