@@ -196,7 +196,7 @@ end
 """
     close(executor::Executor)::Executor
 
-Graceful shutdown; immediately stop accepting new jobs; accepted jobs are finalize asynchronously but executor does not wait.
+Graceful shutdown; immediate termination of accepting new jobs; accepted jobs are completed asynchronously, but the performer is not waiting.
 """
 function Base.close(executor::Executor)
     lock(executor.lock) do
