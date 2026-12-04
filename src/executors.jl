@@ -161,7 +161,7 @@ function dispatch!(executor::Executor)
                     @atomic executor.metrics.backlog -= 1
                     if ! try_pending!(job.handle)
                         @atomic executor.metrics.cancelled += 1
-                        continue  # skip canceled 
+                        continue  # skip cancelled 
                     end
                     acquire(executor.sem)
                     @atomic executor.metrics.active += 1
@@ -170,7 +170,7 @@ function dispatch!(executor::Executor)
                         release(executor.sem)
                         @atomic executor.metrics.cancelled += 1
                         @atomic executor.metrics.active -= 1
-                        continue  # skip canceled
+                        continue  # skip cancelled
                     end
                     async_execute!(job.f, job.handle, executor.sem, executor.pool, executor.metrics)  # release(sem) here
                 catch ex

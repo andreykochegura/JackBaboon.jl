@@ -3,6 +3,7 @@
 module JackBaboon
 
 import Base: Semaphore, release, acquire
+import Base.Threads: Atomic
 import UUIDs: uuid4, UUID
 
 export

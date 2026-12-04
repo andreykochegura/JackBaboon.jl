@@ -30,7 +30,7 @@ enable_job_global_dbg_tracing()
     end
 end
 
-@testset "Queued → Canceled" begin
+@testset "Queued → Cancelled" begin
     with_executor(; queue_capacity=1, concurrently=1) do e
         event = Base.Event()
         h1 = submit!(e) do c; wait(event) end
@@ -49,7 +49,7 @@ end
     end
 end
 
-@testset "Pending → Canceled" begin
+@testset "Pending → Cancelled" begin
     with_executor(; queue_capacity=1, concurrently=1) do e
         event = Base.Event()
         h = submit!(e) do c; wait(event) end

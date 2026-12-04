@@ -5,7 +5,7 @@ using ..StateMachines
 @enum State::UInt8 begin
     Queued
     Pending
-    Canceled
+    Cancelled
     Running
     Completed
     Stopping
@@ -13,9 +13,9 @@ using ..StateMachines
     Failed
 end
 const STATE_MACHINE = StateMachine(
-    Queued     => [Pending, Canceled, Failed],
-    Pending    => [Running, Canceled, Failed],
-    Canceled   => [],
+    Queued     => [Pending, Cancelled, Failed],
+    Pending    => [Running, Cancelled, Failed],
+    Cancelled   => [],
     Running    => [Completed, Stopping, Failed],
     Completed  => [],
     Stopping   => [Stopped, Failed],
@@ -40,7 +40,7 @@ struct JobEvent
     cancel_flag  :: Bool
     result       :: Any
     error        :: Any
-    state       :: HandleStates.State
+    state        :: HandleStates.State
 end
 
 mutable struct Handle
@@ -50,9 +50,9 @@ mutable struct Handle
     const lock         :: ReentrantLock
     const __dbg        :: Bool
     const dbg_trace    :: Vector{JobEvent}
-    result             :: Union{Nothing, Any}  # for illustration
-    error              :: Union{Nothing, Exception}  # CapturedException <: Exception
-    @atomic state     :: HandleStates.State
+    result             :: Any
+    error              :: Union{Nothing, Exception}
+    @atomic state      :: HandleStates.State
 end
 
 function Base.show(io::IO, h::Handle)
@@ -163,7 +163,7 @@ isstopped(handle::Handle)::Bool =
 Returns `true` if the job was stopped before it was started.
 """
 iscanceled(handle::Handle)::Bool =
-    HandleStates.Canceled == @atomic handle.state
+    HandleStates.Cancelled == @atomic handle.state
 
 
 """
@@ -300,7 +300,7 @@ function stop_locked!(handle::Handle)
     @atomic handle.cancel_token.request = true
     state = isrunning(handle) ?
         HandleStates.Stopping :
-        HandleStates.Canceled
+        HandleStates.Cancelled
     transit_locked!(handle, state)
     return handle
 end

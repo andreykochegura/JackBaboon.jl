@@ -90,7 +90,7 @@ Each accepted job follows a lifecycle represented by a state machine diagram.
 - `Running`: the job is executing.
 - `Stopping`: cancellation has been requested for a running job; job completion is the user's responsibility.
 - `Stopped`: a `Running` job completed after a cancellation request.
-- `Canceled`: a `Queued` or `Pending` job was canceled before it became `Running`.
+- `Cancelled`: a `Queued` or `Pending` job was cancelled before it became `Running`.
 - `Completed`: the job completed successfully.
 - `Failed`: the job terminated due to a job error or an executor dispatcher error.
 
@@ -105,7 +105,7 @@ Each accepted job follows a lifecycle represented by a state machine diagram.
     classDef failed fill:#CB3C33
     classDef stopping fill:#9558B2
     classDef stopped fill:#9558B2
-    classDef canceled fill:grey
+    classDef cancelled fill:grey
 
     class Queued queued
     class Pending pending
@@ -114,14 +114,14 @@ Each accepted job follows a lifecycle represented by a state machine diagram.
     class Failed failed
     class Stopping stopping
     class Stopped stopped
-    class Canceled canceled
+    class Cancelled cancelled
 
     [*] --> Queued: submit!() or execute!()
     Queued --> Pending: taken from queue
-    Queued --> Canceled: stop!()
+    Queued --> Cancelled: stop!()
     Queued --> Failed: executor error
     Pending --> Running: semaphore acquired
-    Pending --> Canceled: stop!()
+    Pending --> Cancelled: stop!()
     Pending --> Failed: executor error
     Running --> Stopping: stop!()
     Running --> Failed: job error
@@ -129,7 +129,7 @@ Each accepted job follows a lifecycle represented by a state machine diagram.
     Stopping --> Stopped: job completed
     Stopping --> Failed: job error
     Stopped --> [*]
-    Canceled --> [*]
+    Cancelled --> [*]
     Completed --> [*]
     Failed --> [*]
 ```

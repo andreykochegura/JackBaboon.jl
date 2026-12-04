@@ -5,4 +5,4 @@ struct Job
     handle :: Handle
 end
 
-Job(@nospecialize(f);) = Job(f, Handle())
+Job(@nospecialize(f)) = Job(f, Handle())

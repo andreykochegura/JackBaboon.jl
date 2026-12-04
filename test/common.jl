@@ -13,7 +13,6 @@ using JackBaboon:
     wait_failed,
     wait_stopping,
     wait_stopped,
-    wait_canceled,
     CancelToken,
     enable_job_global_dbg_tracing,
     disable_job_global_dbg_tracing
@@ -27,7 +26,7 @@ function check_thread_count(;exit_process=false)
     Threads.nthreads(:default)=$(Threads.nthreads(:default));
     Threads.nthreads(:interactive)=$(Threads.nthreads(:interactive));
     Sys.CPU_THREADS=$(Sys.CPU_THREADS);""")
-    exit_process && exit()
+    exit_process && exit(1)
 end
 
 mutable struct AtomicCounter
